@@ -1,0 +1,130 @@
+<!-- 
+PerceptOS: ROS2 package for semantic perception
+Author: Nikita Mandal
+Email: mandal.n@northeastern.edu
+Combines YOLO detection with VLM reasoning
+Dependencies: rclcpp (C++), rclpy (Python), OpenCV, cv_bridge
+-->
+<?xml version="1.0"?>
+<package format="3">
+  <name>perceptos</name>
+  <version>1.0.0</version>
+  <description>ROS2 package for semantic perception using YOLO and VLM reasoning</description>
+  <maintainer email="mandal.n@northeastern.edu">Nikita Mandal</maintainer>
+  <license>MIT</license>
+
+  <url type="website">https://github.com/NikkiMandal/perceptos</url>
+  <url type="repository">https://github.com/NikkiMandal/perceptos</url>
+  <url type="bugtracker">https://github.com/NikkiMandal/perceptos/issues</url>
+
+  <author email="mandal.n@northeastern.edu">Nikita Vinod Mandal</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <!-- The "recipe book" for building C++ ROS2 packages
+       Like: CMake is the oven, ament_cmake is the cookbook
+       WHY NEEDED: Our YOLO detector is C++ -->
+
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <!-- Recipe book for Python parts
+       WHY NEEDED: Our VLM node is Python -->
+
+  <!-- ========== C++ DEPENDENCIES ========== -->
+  <!-- These are libraries our C++ code needs -->
+
+  <depend>rclcpp</depend>
+  <!-- The main ROS2 library for C++
+       Like: stdio.h for C, but for ROS2
+       REAL NAME: "ROS Client Library C++"
+       WHY: Every C++ ROS2 node needs this
+       EXAMPLE: #include <rclcpp/rclcpp.hpp> -->
+
+  <depend>std_msgs</depend>
+  <!-- Standard message types (String, Int, Float, Bool)
+       Like: Basic data types, but for sending between ROS nodes
+       WHY: VLM will send String messages with reasoning text
+       EXAMPLE: std_msgs::msg::String -->
+
+  <depend>sensor_msgs</depend>
+  <!-- Messages for sensor data (Camera, LiDAR, IMU)
+       WHY: Camera images are sensor_msgs::msg::Image
+       EXAMPLE: When camera publishes, it uses this type -->
+
+  <depend>vision_msgs</depend>
+  <!-- Messages for computer vision results
+       WHY: YOLO detections are vision_msgs::msg::Detection2DArray
+       CONTAINS: Bounding boxes, class labels, confidence scores -->
+
+  <depend>cv_bridge</depend>
+  <!-- The translator between ROS images and OpenCV images
+       WHY: ROS uses sensor_msgs::Image, OpenCV uses cv::Mat
+       ANALOGY: Like Google Translate, but for images!
+       EXAMPLE: cv_bridge::toCvCopy(ros_image) → cv::Mat -->
+
+  <depend>image_transport</depend>
+  <!-- Efficient image publishing (compresses images)
+       WHY: Raw images are HUGE (640x640x3 = 1.2MB per frame!)
+       DOES: Compresses before sending, decompresses after receiving -->
+
+  <depend>geometry_msgs</depend>
+  <!-- Messages for positions, coordinates, shapes
+       WHY: Bounding boxes need x, y, width, height
+       CONTAINS: Point, Pose, Transform, etc. -->
+
+  <!-- ========== PYTHON DEPENDENCIES ========== -->
+  <!-- Libraries our Python VLM node needs -->
+
+  <exec_depend>rclpy</exec_depend>
+  <!-- The main ROS2 library for Python (like rclcpp but Python)
+       WHY: Our VLM node is Python
+       EXAMPLE: import rclpy -->
+
+  <exec_depend>python3-opencv</exec_depend>
+  <!--OpenCV for Python (image processing)
+       WHY: VLM node processes images
+       EXAMPLE: import cv2 -->
+
+  <exec_depend>python3-numpy</exec_depend>
+  <!-- NumPy - math library for Python
+       WHY: Images are just numpy arrays
+       EXAMPLE: import numpy as np -->
+
+  <!-- ========== MESSAGE GENERATION ========== -->
+  <!-- For creating custom message types -->
+
+  <build_depend>rosidl_default_generators</build_depend>
+  <!-- Tool that creates code from .msg files
+       WHY: We're making SceneReasoning.msg (custom message)
+       WHEN: Only needed during build time -->
+
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <!-- Makes custom messages work at runtime
+       WHY: So other nodes can read our SceneReasoning messages -->
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <!-- Tells ROS2 "this package has custom messages"
+       WHY: ROS2 needs to know to generate message code -->
+
+  <!-- ========== VISUALIZATION ========== -->
+
+  <exec_depend>rviz2</exec_depend>
+  <!-- 3D visualization tool for ROS2
+       WHY: See detections, camera feed, markers in 3D
+       LIKE: Unity/Unreal Engine, but for robots -->
+
+  <exec_depend>visualization_msgs</exec_depend>
+  <!--Messages for drawing in RViz (arrows, boxes, text)
+       WHY: Draw bounding boxes visually -->
+
+  <!-- ========== TESTING ========== -->
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <!-- ========== EXPORT ========== -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>
+<!-- End of package definition -->
